@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NexHR
 
-## Getting Started
+A complete, multi-tenant HRMS for small and mid-sized companies: core HR, attendance, leave, payroll (Pakistan tax, EOBI, PF),
+recruitment, onboarding/offboarding, performance, loans, expenses, assets, documents, helpdesk, reports and automation.
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 and Prisma on PostgreSQL.
+
+## Run it locally
+
+Requirements: Node.js 20+. No Docker and no database install needed — a local PostgreSQL is started for you.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The first run creates the database in `.data/`, applies the schema and loads demo data. Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Role | E-mail | Password |
+|---|---|---|
+| Company owner | owner@nexhr.demo | Demo@1234 |
+| HR admin | hr@nexhr.demo | Demo@1234 |
+| Manager | manager@nexhr.demo | Demo@1234 |
+| Employee | employee@nexhr.demo | Demo@1234 |
+| Platform (super) admin | admin@nexhr.app | Admin@1234 |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Useful scripts: `npm run db:reset` (wipe and reseed), `npm run db:seed`, `npm run db:studio`, `npm run typecheck`, `npm run build`.
 
-## Learn More
+## Modules
 
-To learn more about Next.js, take a look at the following resources:
+| Area | What it does |
+|---|---|
+| People | Employee directory, profiles, documents, job history, org chart, CSV import/export, departments, designations, branches |
+| Attendance | Web check-in/out with geofencing, shifts, holidays, late / half-day / overtime rules, corrections, daily log, monthly sheet |
+| Leave | Leave types and policies, balances, accrual and carry-forward, approvals, team calendar |
+| Payroll | Salary structures, one-click monthly payroll, income tax slabs, EOBI, PF, loan recovery, adjustments, payslips, bank sheet |
+| Loans & expenses | Loan / advance requests with instalments, expense claims with receipts, reimbursement through payroll |
+| Recruitment | Job openings, public careers page, candidate pipeline, interviews, offers, one-click hire |
+| Onboarding / offboarding | Checklist templates, task tracking, resignations, final settlement |
+| Performance | Goals, review cycles, self and manager assessments |
+| Workplace | Assets, company documents and policy acknowledgements, letter generation, helpdesk tickets, announcements |
+| Insights | Role-aware dashboard, reports with CSV export, audit log |
+| Platform | Super-admin console for companies, plans and subscriptions; public marketing site and sign-up |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Automation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Jobs live in `lib/automation/jobs/` (attendance closing, absence and missed check-in reminders, leave accrual and year rollover,
+automatic draft payroll, probation / contract / document expiry reminders, review reminders, subscription expiry).
 
-## Deploy on Vercel
+- While the server is running, an in-process scheduler runs them (`ENABLE_SCHEDULER=1`, the default).
+- On serverless hosting set `ENABLE_SCHEDULER=0` and call `GET /api/cron/all` with `Authorization: Bearer $CRON_SECRET`
+  from a scheduler (`vercel.json` already declares a daily Vercel Cron).
+- Admins can see every job, its history and a "Run now" button under Settings → Automation.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploying
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create a PostgreSQL database (Supabase, Neon, RDS …).
+2. Set the environment variables from `.env.example` (`DATABASE_URL`, `DIRECT_URL`, `SESSION_SECRET`, `APP_URL`, `CRON_SECRET`, optional `RESEND_API_KEY`).
+3. Apply the schema: `npx prisma db push` (then `npx tsx prisma/seed.ts` if you want the plans and demo data).
+4. `npm run build && npm start` (or deploy to Vercel).
+
+Never commit `.env` files or put secrets in `vercel.json`.
+
+## Notes
+
+- Uploaded files are stored in the database (5 MB each), so the app runs on any host without extra storage.
+- Without `RESEND_API_KEY`, e-mails are written to the e-mail log (Settings → Automation) instead of being sent.
+- The seeded income-tax slabs are the FY 2025-26 salaried slabs; review them under Settings → Payroll & tax each budget.
+- Engineering conventions for contributors are in `AGENTS.md`.
