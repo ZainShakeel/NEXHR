@@ -1,137 +1,66 @@
-"use client";
+import type { Metadata } from "next";
+import { Compass, HeartHandshake, Lock, SlidersHorizontal } from "lucide-react";
+import { Container, CtaBand, SectionHeading } from "@/components/marketing/parts";
 
-import Link from "next/link";
-import Image from "next/image";
-import { Heart, Zap, Shield, Users, ArrowRight } from "lucide-react";
+export const metadata: Metadata = {
+  title: "About",
+  description: "NexHR exists to give growing companies in Pakistan one dependable system for people, time and payroll.",
+};
 
-const team = [
-  { name: "Zain Shakeel",  role: "Founder & CEO",        initial: "Z" },
-  { name: "Team NexHR",    role: "Product & Engineering", initial: "T" },
-];
-
-const values = [
-  { icon: Heart,  title: "People First",     desc: "Every feature is built with your employees in mind. Simple tools that respect their time." },
-  { icon: Zap,    title: "Always Improving", desc: "We ship updates regularly. Your feedback directly shapes our product roadmap." },
-  { icon: Shield, title: "Data Security",    desc: "Your HR data is sensitive. We treat it with the highest security standards at all times." },
-  { icon: Users,  title: "Built for Pakistan", desc: "PKR payroll, EOBI, local compliance — NexHR is built specifically for Pakistani businesses." },
+const PRINCIPLES = [
+  { icon: Compass, title: "Local by design", text: "Payroll in PKR, salaried tax slabs by fiscal year, EOBI, provident fund, CNIC and NTN fields. The details that matter here are part of the product, not an afterthought." },
+  { icon: SlidersHorizontal, title: "Your policy, not ours", text: "Weekends, grace minutes, leave quotas, pay day, overtime and deductions are settings. NexHR adapts to how your company already works." },
+  { icon: HeartHandshake, title: "Useful for everyone", text: "Employees check in, apply for leave and see payslips. Managers approve for their team. HR and owners see the whole company. Each person gets what they need and no more." },
+  { icon: Lock, title: "Careful with data", text: "Every company has its own workspace. Access follows roles and reporting lines, and changes made by admins are written to an audit log." },
 ];
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-white text-[#17211C]">
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/96 backdrop-blur-md border-b border-[#E5EAE7] shadow-sm">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/"><Image src="/nexhr-logo.png" alt="NexHR" width={100} height={34} className="object-contain" /></Link>
-          <div className="hidden md:flex items-center gap-1">
-            {[{l:"Home",h:"/"},{l:"Features",h:"/features"},{l:"Solutions",h:"/solutions"},{l:"Pricing",h:"/pricing"},{l:"About",h:"/about"},{l:"Contact",h:"/contact"}].map((item)=>(
-              <a key={item.l} href={item.h} className={`px-3 py-2 text-sm font-medium rounded-lg transition-all ${item.l==="About"?"text-[#064E3B] bg-[#F0F4F2] font-semibold":"text-[#4A5E55] hover:text-[#064E3B] hover:bg-[#F0F4F2]"}`}>{item.l}</a>
-            ))}
-          </div>
-          <div className="flex items-center gap-2">
-            <Link href="/login" className="px-4 py-2 text-sm font-semibold text-[#064E3B] hover:bg-[#F0F4F2] rounded-lg">Login</Link>
-            <Link href="/register" className="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold bg-[#16A34A] text-white rounded-lg hover:bg-[#15803d]">Get Started <ArrowRight size={14}/></Link>
-          </div>
-        </div>
-      </nav>
-
-      {/* Hero */}
-      <section className="pt-28 pb-20 bg-gradient-to-br from-[#064E3B] to-[#065F46] px-6">
-        <div className="max-w-3xl mx-auto text-center">
-          <p className="text-[#86efac] text-xs font-bold uppercase tracking-widest mb-3">Our Story</p>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Built in Pakistan,<br />for Pakistan</h1>
-          <p className="text-[#A7C5B9] text-sm max-w-xl mx-auto">
-            NexHR was born from a simple frustration — most HR software wasn't built for Pakistani businesses. We decided to change that.
-          </p>
-        </div>
+    <>
+      <section className="relative overflow-hidden">
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_70%_at_50%_-20%,rgba(208,238,223,0.9),transparent_70%)]" />
+        <Container className="pb-16 pt-16 sm:pt-20">
+          <SectionHeading as="h1" eyebrow="About NexHR" title="Smarter people. Stronger business." text="We build HR software for companies that have outgrown registers and spreadsheets but do not want an enterprise project to replace them." />
+        </Container>
       </section>
 
-      {/* Mission */}
-      <section className="py-16 px-6 bg-white">
-        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+      <section aria-labelledby="mission-title" className="pb-20">
+        <Container className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="text-xs font-bold text-[#16A34A] uppercase tracking-widest mb-2">Our Mission</p>
-            <h2 className="text-2xl font-bold text-[#064E3B] mb-4">Smarter People. Stronger Business.</h2>
-            <p className="text-sm text-[#4A5E55] leading-relaxed mb-4">
-              We believe every business, from a 5-person startup to a 5,000-person corporation, deserves world-class HR tools. We're building the most complete, affordable and easy-to-use HR platform for the Pakistani market.
-            </p>
-            <p className="text-sm text-[#4A5E55] leading-relaxed">
-              NexHR handles the complexity of Pakistani payroll, local compliance, and workforce management — so you can focus on growing your business and taking care of your people.
-            </p>
-          </div>
-          <div className="bg-[#F7F9F8] rounded-2xl p-7 border border-[#E5EAE7]">
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { num: "2026",  label: "Founded" },
-                { num: "5+",    label: "Modules" },
-                { num: "PKR",   label: "Native Currency" },
-                { num: "100%",  label: "Cloud-Based" },
-              ].map((stat) => (
-                <div key={stat.label} className="text-center p-4 bg-white rounded-xl border border-[#E5EAE7]">
-                  <p className="text-2xl font-bold text-[#064E3B]">{stat.num}</p>
-                  <p className="text-xs text-[#8AA398] mt-1">{stat.label}</p>
-                </div>
-              ))}
+            <h2 id="mission-title" className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Our mission</h2>
+            <div className="mt-4 space-y-4 text-[17px] leading-relaxed text-muted">
+              <p>Give every growing company in Pakistan one dependable place for its people, their time and their pay.</p>
+              <p>In many small and mid-sized companies, attendance lives in one register, leave in another, salaries in a spreadsheet and employee files in a cabinet. The numbers rarely agree, and the end of the month becomes a week of reconciling them.</p>
+              <p>NexHR replaces that with a single record per employee. Attendance, leave, loans and expenses flow into payroll, so the people who run HR can spend their time on the team instead of on the paperwork.</p>
             </div>
           </div>
-        </div>
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Why we built it this way</h2>
+            <div className="mt-4 space-y-4 text-[17px] leading-relaxed text-muted">
+              <p>HR tools made for other markets tend to miss the things a Pakistani payroll needs, and tools made for large enterprises ask for months of setup. We wanted something a company can start using in an afternoon.</p>
+              <p>So a new workspace arrives ready: leave types, salary components, tax slabs, onboarding and offboarding checklists and letter templates are already there. You change what does not fit and start working.</p>
+              <p>The routine parts run on a schedule. Days are closed, balances accrue and payroll is drafted, with people stepping in to review and approve.</p>
+            </div>
+          </div>
+        </Container>
       </section>
 
-      {/* Values */}
-      <section className="py-16 px-6 bg-[#F7F9F8]">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-10">
-            <p className="text-xs font-bold text-[#16A34A] uppercase tracking-widest mb-2">What We Stand For</p>
-            <h2 className="text-2xl font-bold text-[#064E3B]">Our Values</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {values.map((v) => (
-              <div key={v.title} className="bg-white rounded-2xl border border-[#E5EAE7] p-5 hover:shadow-md transition-shadow">
-                <div className="w-10 h-10 bg-[#ECFDF5] rounded-xl flex items-center justify-center mb-3">
-                  <v.icon size={18} className="text-[#16A34A]" />
-                </div>
-                <h3 className="text-sm font-bold text-[#17211C] mb-1.5">{v.title}</h3>
-                <p className="text-xs text-[#4A5E55] leading-relaxed">{v.desc}</p>
-              </div>
+      <section aria-labelledby="principles-title" className="bg-canvas py-20">
+        <Container>
+          <SectionHeading eyebrow="What guides us" title={<span id="principles-title">Principles behind the product</span>} />
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2">
+            {PRINCIPLES.map((p) => (
+              <li key={p.title} className="rounded-2xl border border-line bg-white p-7">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-700"><p.icon className="h-5 w-5" aria-hidden /></span>
+                <h3 className="mt-4 text-lg font-semibold text-ink">{p.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.text}</p>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </Container>
       </section>
 
-      {/* Team */}
-      <section className="py-16 px-6 bg-white">
-        <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-10">
-            <p className="text-xs font-bold text-[#16A34A] uppercase tracking-widest mb-2">The People Behind NexHR</p>
-            <h2 className="text-2xl font-bold text-[#064E3B]">Meet the Team</h2>
-          </div>
-          <div className="flex flex-wrap justify-center gap-5">
-            {team.map((member) => (
-              <div key={member.name} className="bg-white rounded-2xl border border-[#E5EAE7] p-6 text-center w-48 hover:shadow-md transition-shadow">
-                <div className="w-16 h-16 bg-[#064E3B] rounded-2xl flex items-center justify-center mx-auto mb-3 text-white text-2xl font-bold">
-                  {member.initial}
-                </div>
-                <p className="text-sm font-bold text-[#17211C]">{member.name}</p>
-                <p className="text-[11px] text-[#8AA398] mt-0.5">{member.role}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-14 px-6 bg-[#064E3B] text-center">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-2xl font-bold text-white mb-3">Join the NexHR Journey</h2>
-          <p className="text-[#A7C5B9] text-sm mb-6">Start your free trial and see how NexHR can transform your HR operations.</p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/register" className="px-7 py-3 bg-[#16A34A] text-white font-semibold rounded-xl hover:bg-[#22c55e] text-sm">Start Free Trial</Link>
-            <Link href="/contact" className="px-7 py-3 bg-white/10 text-white font-semibold rounded-xl border border-white/20 hover:bg-white/20 text-sm">Get in Touch</Link>
-          </div>
-        </div>
-      </section>
-      <footer className="bg-[#011a0f] py-8 px-6 text-center">
-        <p className="text-xs text-[#4A5E55]">© 2026 NexHR · All Rights Reserved · Made in Pakistan 🇵🇰</p>
-      </footer>
-    </div>
+      <div className="pt-20"><CtaBand title="Try NexHR with your team" text="Create a workspace and see how your month looks with everything in one place." /></div>
+    </>
   );
 }

@@ -1,49 +1,13 @@
-import { withAuth } from "next-auth/middleware";
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 
-export default withAuth(
-  function middleware(req) {
-    const { pathname } = req.nextUrl;
-    const token = req.nextauth.token;
-    const role = (token as any)?.role;
+/** Optimistic guard: signed-out visitors hitting app pages go straight to /login. Real checks happen server-side (lib/session). */
+const PUBLIC = [/^\/$/, /^\/(login|register|forgot|suspended|pricing|features|contact|about)(\/|$)/, /^\/reset\//, /^\/careers(\/|$)/, /^\/api\//];
 
-    // Super admin routes: check cookie-based session
-    if (pathname.startsWith("/super-admin/") && pathname !== "/super-admin/login") {
-      const session = req.cookies.get("super_admin_session");
-      if (!session?.value) {
-        return NextResponse.redirect(new URL("/super-admin/login", req.url));
-      }
-    }
+export function proxy(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+  if (PUBLIC.some((r) => r.test(pathname))) return NextResponse.next();
+  if (!req.cookies.get("nexhr_session")?.value) return NextResponse.redirect(new URL("/login", req.url));
+  return NextResponse.next();
+}
 
-    // Employee routes: only EMPLOYEE role allowed
-    if (pathname.startsWith("/employee/") && pathname !== "/employee/login") {
-      if (!token) {
-        return NextResponse.redirect(new URL("/employee/login", req.url));
-      }
-      if (role !== "EMPLOYEE") {
-        return NextResponse.redirect(new URL("/employee/login", req.url));
-      }
-    }
-
-    // HR/Admin dashboard routes: only HR_ADMIN or COMPANY_ADMIN allowed
-    if (pathname.startsWith("/dashboard")) {
-      if (!token) {
-        return NextResponse.redirect(new URL("/login", req.url));
-      }
-      if (role !== "HR_ADMIN" && role !== "COMPANY_OWNER" && role !== "MANAGER") {
-        return NextResponse.redirect(new URL("/login", req.url));
-      }
-    }
-
-    return NextResponse.next();
-  },
-  {
-    callbacks: {
-      authorized: () => true, // let middleware function handle all auth logic
-    },
-  }
-);
-
-export const config = {
-  matcher: ["/super-admin/:path*", "/employee/:path*", "/dashboard/:path*"],
-};
+export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|svg|webp|ico)$).*)"] };
